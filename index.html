@@ -1,33 +1,55 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Alex Morgan - Creative Designer and Web Developer Portfolio">
-    <title>Rukshana Khatun | AEM Portfolio</title>
+
+    <!-- EDIT: Page title, search engine description, and social share (Open Graph) metadata -->
+    <meta name="description" content="Rukshana Khatun — Senior AEM Content Author and Global Web Publishing & Content Operations Specialist with 8 years of IT experience across 38 global markets.">
+    <meta property="og:title" content="Rukshana Khatun | Senior AEM Content Author Portfolio">
+    <meta property="og:description" content="Enterprise AEM 6.4/6.5 authoring, global multi-market web publishing across 38 markets, localization, DAM governance, and content operations.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/profile.jpg">
+    <title>Rukshana Khatun | Senior AEM Content Author</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A004E'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3ERK%3C/text%3E%3Ccircle cx='50' cy='47' r='4' fill='%23F14A00'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- NAVIGATION: Update brand logo text or menu links here -->
     <header class="navbar">
-        <a href="#home" class="logo">Portfolio<span>.</span></a>
+        <!-- EDIT: Brand logo text (text inside <span> renders in accent orange) -->
+        <a href="#home" class="logo">Rukshana<span></span></a>
 
         <button class="menu-toggle"
+                type="button"
                 aria-label="Toggle navigation"
                 aria-expanded="false"
                 aria-controls="nav-links">
-            ☰
+            <svg class="icon-menu" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg class="icon-close" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
         </button>
 
-        <nav>
+        <nav aria-label="Primary navigation">
             <ul class="nav-links" id="nav-links">
                 <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact Me</a></li>
+                <li><a href="#capabilities">Capabilities</a></li>
+                <li><a href="#projects">Case Studies</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
 
@@ -37,32 +59,41 @@
 
     <main>
 
-        <!-- HOME SECTION -->
+        <!-- HOME / HERO SECTION: Update greeting, name, role title, intro paragraph, and social links -->
         <section class="home" id="home">
             <div class="home-container">
 
                 <div class="home-content">
 
+                    <!-- EDIT: Top eyebrow greeting -->
                     <p class="welcome-text">
-                        <span class="welcome-line"></span>
+                        <span class="welcome-line" aria-hidden="true"></span>
                         HELLO, WELCOME TO MY PORTFOLIO
+                        <span class="welcome-line" aria-hidden="true"></span>
                     </p>
 
+                    <!-- EDIT: Main hero name -->
                     <h1>
-                        I'm <span class="highlight">Rukshana Khatun.</span><br>
-                        Senior AEM Content Author | Global Web Publishing & Content Operations <span class="gradient-text">Specialist.</span><br>
+                        I'm <span class="highlight">Rukshana Khatun.</span>
                     </h1>
 
+                    <!-- EDIT: Role / specialization headline -->
+                    <p class="hero-role">
+                        Senior AEM Content Author <span class="role-sep" aria-hidden="true">|</span>
+                        Global Web Publishing &amp; Content Operations <span class="gradient-text">Specialist</span>
+                    </p>
+
+                    <!-- EDIT: Short 2-sentence intro summary -->
                     <p class="home-description">
-                        With <b>8 years of IT</b> experience and extensive hands-on experience in <b>Adobe Experience Manager (AEM 6.4/6.5)</b>, I specialize in enterprise website authoring, global content publishing, localization, and digital content operations.
-                        Over the years, I've contributed to managing and publishing content across <b>38 global markets</b>, supporting regional website launches, multilingual content rollouts, page creation, digital asset management, and quality assurance.
-                        My approach combines technical understanding, content precision, and a strong focus on user experience to ensure every digital experience is accurate, consistent, and ready for the world.
-                        <b>I don't just publish web pages — I help bring global digital experiences to life.</b>
+                        I build and manage enterprise digital experiences through Adobe Experience Manager.
+                        With <strong>8 years of IT experience</strong> and deep hands-on expertise in
+                        <strong>Adobe Experience Manager (AEM 6.4 / 6.5)</strong>, I specialize in global website authoring, multilingual localization, content operations, and enterprise publishing workflows. 
+                       From creating responsive pages to coordinating global content rollouts across 38 markets, I bring together content precision, technical understanding, and quality-driven execution to deliver seamless digital experiences.
                     </p>
 
                     <div class="home-buttons">
                         <a href="#projects" class="primary-btn">
-                            Explore My Work <span>↗</span>
+                            Explore Case Studies <span aria-hidden="true">↗</span>
                         </a>
 
                         <a href="#contact" class="secondary-btn">
@@ -70,22 +101,34 @@
                         </a>
                     </div>
 
+                    <!-- EDIT: Replace LinkedIn URL and mailto email address with your real links -->
                     <div class="home-socials">
-                        <span>FOLLOW ME</span>
-                        <a href="#" aria-label="Instagram">IG</a>
-                        <a href="#" aria-label="LinkedIn">IN</a>
+                        <span>CONNECT</span>
+                        <a href="https://www.linkedin.com/in/rukshana-khatun/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                            </svg>
+                            LinkedIn
+                        </a>
+                        <a href="mailto:khantuli41@gmail.com" aria-label="Send email to Rukshana Khatun">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            Email
+                        </a>
                     </div>
 
                 </div>
             </div>
 
             <a href="#about" class="scroll-down">
-                <span></span> SCROLL TO EXPLORE
+                <span aria-hidden="true"></span> SCROLL TO EXPLORE
             </a>
         </section>
 
 
-        <!-- ABOUT SECTION -->
+        <!-- ABOUT SECTION: Update portrait photo, bio paragraphs, info grid, skills, and stats -->
         <section class="about section" id="about">
 
             <div class="section-heading">
@@ -95,71 +138,89 @@
 
             <div class="about-container">
 
+                <!-- EDIT: Replace images/profile.jpg to update portrait; fallback shows initials if image fails -->
                 <div class="about-image-wrapper">
-                    <!-- Add your image at images/profile.jpg -->
                     <img src="images/profile.jpg"
-                         alt="Alex Morgan profile"
-                         onerror="this.style.display='none'">
+                         alt="Rukshana Khatun portrait"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
 
-                    <div class="image-placeholder">
-                        <span>AM</span>
-                        <p>Profile Image</p>
+                    <div class="image-placeholder" aria-hidden="true">
+                        <span>RK</span>
+                        <p>Rukshana Khatun</p>
                     </div>
 
-                    <div class="about-decoration"></div>
+                    <div class="about-decoration" aria-hidden="true"></div>
                 </div>
 
                 <div class="about-details">
 
-                    <h3>I'm Alex Morgan, a <span>Designer & Developer</span></h3>
+                    <!-- EDIT: About headline & bio paragraphs -->
+                    <h3>Turning Content Into <span>Global Digital Experiences</span></h3>
 
                     <p>
-                        I enjoy creating attractive and functional digital
-                        experiences. With over five years of creative and
-                        technical experience, I work across website design,
-                        front-end development and user experience.
-                        I believe great design should look beautiful,
-                        communicate clearly and work seamlessly on every device.
+                        I'm an AEM Content Author and Global Web Publishing Specialist with 8 years of IT experience, specializing in enterprise website management and digital content operations.
+
+Throughout my professional journey, I've worked with Adobe Experience Manager (AEM 6.4/6.5), contributing to global website publishing, multilingual localization, page creation, content rollouts, and quality assurance.
                     </p>
 
+                    <p class="about-quote">
+                        My experience includes working with enterprise templates, components, Experience Fragments, Content Fragments, MSM Live Copies, and AEM Digital Asset Management.
+
+I enjoy transforming complex content requirements into structured, accurate, and engaging digital experiences while ensuring consistency across international websites.
+</p>
+                        <p class="about-quote"><strong>My philosophy: I don't just publish web pages — I help bring global digital experiences to life.</strong>
+                    </p>
+
+                    <!-- EDIT: Quick facts grid (add, edit, or reorder <p> items) -->
                     <div class="about-info">
-                        <p><strong>Name:</strong> Alex Morgan</p>
-                        <p><strong>Experience:</strong> 5+ Years</p>
-                        <p><strong>Email:</strong> alex.morgan@example.com</p>
-                        <p><strong>Location:</strong> New York, USA</p>
+                        <p><strong>Name:</strong> Rukshana Khatun</p>
+                        <p><strong>Experience:</strong> 8+ Years in IT</p>
+                        <p><strong>Platform:</strong> AEM 6.4 &amp; 6.5</p>
+                        <p><strong>Reach:</strong> 38 Global Markets</p>
                     </div>
 
-                    <h4 class="skills-title">My Skills</h4>
+                    <h4 class="skills-title">Core Skills &amp; Tools</h4>
 
+                    <!-- EDIT: Add or remove <span> tags to update skill badges -->
                     <div class="skills">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>UI/UX Design</span>
-                        <span>Responsive Design</span>
-                        <span>Figma</span>
+                        <span>AEM 6.4 / 6.5 Authoring</span>
+                        <span>Page Creation & Content Authoring</span>
+                        <span>MSM &amp; Live Copies</span>
+                        <span>Global Content Operations</span>
+                        <span>Multilingual Localization</span>
+                        <span>AEM DAM Governance</span>
+                        <span>Experience Fragments</span>
+                        <span>Content QA &amp; UAT</span>
+                        <span>HTML5 &amp; CSS3</span>
+                        <span>SEO &amp; Metadata</span>
                     </div>
 
-                    <a href="#contact" class="cv-btn">Let's Work Together ↗</a>
+                    <!-- EDIT: To link a downloadable PDF instead of pre-filling the contact form,
+                         change href to "assets/resume.pdf" and add the "download" attribute -->
+                    <div class="about-actions">
+                        <a href="#contact" class="cv-btn">Let's Work Together ↗</a>
+                        <a href="#contact" class="outline-btn" data-prefill-subject="Resume / CV Request">Request Resume</a>
+                    </div>
 
                 </div>
             </div>
 
+            <!-- EDIT: Highlight metrics (3 boxes in a row on desktop) -->
             <div class="about-stats">
 
                 <div class="stat-box">
-                    <h3>5+</h3>
-                    <p>Years Experience</p>
+                    <h3>8+</h3>
+                    <p>Years of IT Experience</p>
                 </div>
 
                 <div class="stat-box">
-                    <h3>50+</h3>
-                    <p>Projects Completed</p>
+                    <h3>38</h3>
+                    <p>Global Markets Supported</p>
                 </div>
 
                 <div class="stat-box">
-                    <h3>30+</h3>
-                    <p>Happy Clients</p>
+                    <h3>AEM 6.4 / 6.5</h3>
+                    <p>Enterprise Authoring &amp; DAM</p>
                 </div>
 
             </div>
@@ -167,80 +228,139 @@
         </section>
 
 
-        <!-- PROJECTS SECTION -->
+        <!-- CAPABILITIES SECTION: Edit or add capability cards below -->
+        <section class="capabilities section" id="capabilities">
+
+            <div class="section-heading">
+                <p>WHAT I DELIVER</p>
+                <h2>AEM <span>Capabilities</span></h2>
+            </div>
+
+            <div class="capabilities-grid">
+
+                <article class="capability-card">
+                    <span class="capability-num">01</span>
+                    <h3>Enterprise AEM Authoring</h3>
+                    <p>
+                        Building and maintaining modular pages in AEM 6.4/6.5 using Editable Templates,
+                        Core Components, Experience Fragments, and Content Fragments with clean visual hierarchy.
+                    </p>
+                </article>
+
+                <article class="capability-card">
+                    <span class="capability-num">02</span>
+                    <h3>Multi-Site &amp; Localization</h3>
+                    <p>
+                        Coordinating Multi-Site Manager (MSM) blueprints, Live Copy rollouts, inheritance management,
+                        and translation workflows across 38 international markets.
+                    </p>
+                </article>
+
+                <article class="capability-card">
+                    <span class="capability-num">03</span>
+                    <h3>DAM &amp; Asset Governance</h3>
+                    <p>
+                        Managing digital assets in AEM DAM including folder taxonomy, metadata tagging,
+                        image renditions, licensing compliance, and clean media references.
+                    </p>
+                </article>
+
+                <article class="capability-card">
+                    <span class="capability-num">04</span>
+                    <h3>Quality Assurance &amp; Releases</h3>
+                    <p>
+                        Executing pre-flight QA across viewports, validating redirects, SEO metadata,
+                        accessibility checks, UAT feedback, and scheduled replication workflows.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS / CASE STUDIES SECTION
+             EDIT: Each card's data-case-study="..." attribute must match a key in the
+             `caseStudies` object inside script.js so its "View Case Study" modal opens. -->
         <section class="projects section" id="projects">
 
             <div class="section-heading">
-                <p>MY RECENT WORK</p>
-                <h2>Featured <span>Projects</span></h2>
+                <p>SELECTED WORK</p>
+                <h2>Featured <span>Case Studies</span></h2>
             </div>
 
             <div class="projects-container">
 
                 <div class="projects-grid">
 
-                    <article class="project-card">
+                    <article class="project-card" data-case-study="global-rollout">
                         <div class="project-visual visual-one">
-                            <span>01</span>
-                            <h3>Creative<br>Studio</h3>
+                            <span>01 / GLOBAL ROLLOUT</span>
+                            <h3>38-Market<br>Web Publishing</h3>
                         </div>
 
                         <div class="project-info">
-                            <h3>Creative Studio Website</h3>
+                            <h3>Multilingual Global Site Rollout</h3>
                             <p>
-                                A modern website concept for a creative
-                                agency, designed with a clean layout
-                                and responsive user experience.
+                                Coordinated regional website launches and synchronized multilingual content updates
+                                across 38 international markets using AEM Multi-Site Manager and Live Copies.
                             </p>
                             <div class="project-tags">
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>JavaScript</span>
+                                <span>AEM 6.5</span>
+                                <span>MSM / Live Copy</span>
+                                <span>Localization</span>
                             </div>
+                            <button type="button" class="case-study-btn" data-case-study="global-rollout">
+                                View Case Study <span aria-hidden="true">→</span>
+                            </button>
                         </div>
                     </article>
 
 
-                    <article class="project-card">
+                    <article class="project-card" data-case-study="dam-governance">
                         <div class="project-visual visual-two">
-                            <span>02</span>
-                            <h3>Digital<br>Experience</h3>
+                            <span>02 / ASSET OPERATIONS</span>
+                            <h3>Enterprise<br>DAM Governance</h3>
                         </div>
 
                         <div class="project-info">
-                            <h3>Digital Portfolio</h3>
+                            <h3>Digital Asset &amp; Component Standardization</h3>
                             <p>
-                                A personal portfolio concept showcasing
-                                creative work through a simple,
-                                elegant and user-friendly interface.
+                                Streamlined AEM DAM asset structuring, metadata tagging, and Experience Fragment
+                                reuse to accelerate authoring turnaround and enforce brand consistency.
                             </p>
                             <div class="project-tags">
-                                <span>UI Design</span>
-                                <span>Figma</span>
-                                <span>CSS</span>
+                                <span>AEM DAM</span>
+                                <span>Experience Fragments</span>
+                                <span>Governance</span>
                             </div>
+                            <button type="button" class="case-study-btn" data-case-study="dam-governance">
+                                View Case Study <span aria-hidden="true">→</span>
+                            </button>
                         </div>
                     </article>
 
 
-                    <article class="project-card">
+                    <article class="project-card" data-case-study="launch-qa">
                         <div class="project-visual visual-three">
-                            <span>03</span>
-                            <h3>Modern<br>Commerce</h3>
+                            <span>03 / CAMPAIGN OPS</span>
+                            <h3>Regional<br>Launch &amp; QA</h3>
                         </div>
 
                         <div class="project-info">
-                            <h3>E-commerce Concept</h3>
+                            <h3>High-Volume Campaign &amp; Release QA</h3>
                             <p>
-                                A responsive online shopping website
-                                concept focused on clear navigation,
-                                product presentation and usability.
+                                Delivered time-sensitive product and campaign landing pages in AEM 6.4/6.5 with
+                                structured UAT validation, responsive QA, and zero-defect publish execution.
                             </p>
                             <div class="project-tags">
-                                <span>HTML</span>
-                                <span>JavaScript</span>
-                                <span>Responsive</span>
+                                <span>AEM 6.4/6.5</span>
+                                <span>Content QA</span>
+                                <span>Workflows</span>
                             </div>
+                            <button type="button" class="case-study-btn" data-case-study="launch-qa">
+                                View Case Study <span aria-hidden="true">→</span>
+                            </button>
                         </div>
                     </article>
 
@@ -249,7 +369,7 @@
         </section>
 
 
-        <!-- CONTACT SECTION -->
+        <!-- CONTACT SECTION: Update email, LinkedIn link, availability, and optional form endpoint -->
         <section class="contact section" id="contact">
 
             <div class="section-heading">
@@ -260,62 +380,78 @@
             <div class="contact-container">
 
                 <div class="contact-info">
-                    <h3>Let's create something great together.</h3>
+                    <h3>Let's bring global digital experiences to life.</h3>
 
                     <p>
-                        Have a project in mind or want to discuss
-                        a collaboration? Send me a message.
+                        I'm always interested in connecting with professionals and exploring opportunities in AEM Content Authoring, Enterprise Web Publishing, and Global Content Operations. Whether you're looking for an experienced AEM professional or want to discuss a digital content project, let's connect.
                     </p>
 
+                    <!-- EDIT: Update Email, LinkedIn URL, and Availability text -->
                     <div class="contact-item">
                         <h4>Email</h4>
-                        <p>alex.morgan@example.com</p>
+                        <p><a href="mailto:khantuli41@gmail.com">rukshana.khatun@gmail.com</a></p>
                     </div>
 
                     <div class="contact-item">
-                        <h4>Location</h4>
-                        <p>New York, USA</p>
+                        <h4>LinkedIn</h4>
+                        <p><a href="https://www.linkedin.com/in/rukshana-khatun/" target="_blank" rel="noopener noreferrer">linkedin.com/in/rukshana-khatun</a></p>
                     </div>
 
                     <div class="contact-item">
                         <h4>Availability</h4>
-                        <p>Open to freelance projects</p>
+                        <p>Open to Senior AEM Authoring &amp; Content Operations opportunities</p>
                     </div>
                 </div>
 
 
-                <form class="contact-form" id="contact-form">
+                <!-- EDIT: Paste a Formspree/Web3Forms URL into data-endpoint="" to send form submissions directly.
+                     Leave data-endpoint="" empty to use the built-in mailto: email-app fallback. -->
+                <form class="contact-form" id="contact-form" data-endpoint="" novalidate>
 
-                    <input
-                        type="text"
-                        name="name"
-                        placeholder="Your Name"
-                        aria-label="Your Name"
-                        required>
+                    <div class="form-field">
+                        <label for="contact-name">Your Name</label>
+                        <input
+                            id="contact-name"
+                            type="text"
+                            name="name"
+                            placeholder="e.g. Priya Sharma"
+                            autocomplete="name"
+                            required>
+                    </div>
 
-                    <input
-                        type="email"
-                        name="email"
-                        placeholder="Your Email"
-                        aria-label="Your Email"
-                        required>
+                    <div class="form-field">
+                        <label for="contact-email">Your Email</label>
+                        <input
+                            id="contact-email"
+                            type="email"
+                            name="email"
+                            placeholder="e.g. priya@company.com"
+                            autocomplete="email"
+                            required>
+                    </div>
 
-                    <input
-                        type="text"
-                        name="subject"
-                        placeholder="Subject"
-                        aria-label="Subject"
-                        required>
+                    <div class="form-field">
+                        <label for="contact-subject">Subject</label>
+                        <input
+                            id="contact-subject"
+                            type="text"
+                            name="subject"
+                            placeholder="e.g. Senior AEM Author Opportunity"
+                            required>
+                    </div>
 
-                    <textarea
-                        name="message"
-                        placeholder="Write your message..."
-                        aria-label="Your Message"
-                        required></textarea>
+                    <div class="form-field">
+                        <label for="contact-message">Message</label>
+                        <textarea
+                            id="contact-message"
+                            name="message"
+                            placeholder="Tell me about your team, platform, or project..."
+                            required></textarea>
+                    </div>
 
-                    <button type="submit">Send Message ↗</button>
+                    <button type="submit" id="submit-btn">Send Message ↗</button>
 
-                    <p class="form-message" aria-live="polite"></p>
+                    <div class="form-message" aria-live="polite"></div>
 
                 </form>
 
@@ -325,24 +461,55 @@
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- CASE STUDY MODAL -->
+    <div class="modal-backdrop" id="case-study-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" id="modal-close" aria-label="Close case study">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <p class="modal-kicker" id="modal-kicker"></p>
+            <h3 id="modal-title"></h3>
+            <p class="modal-summary" id="modal-summary"></p>
+
+            <div class="modal-grid">
+                <div>
+                    <h4>Key Responsibilities</h4>
+                    <ul id="modal-responsibilities"></ul>
+                </div>
+                <div>
+                    <h4>Impact &amp; Outcomes</h4>
+                    <ul id="modal-outcomes"></ul>
+                </div>
+            </div>
+
+            <div class="modal-tags" id="modal-tags"></div>
+
+            <div class="modal-actions">
+                <a href="#contact" class="primary-btn" id="modal-contact-cta">Discuss Similar Work ↗</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- FOOTER: Year updates automatically via script.js (#current-year) -->
     <footer class="footer">
         <p>
             © <span id="current-year"></span>
-            Alex Morgan. All Rights Reserved.
+            Rukshana Khatun. All Rights Reserved.
         </p>
         <a href="#home">Back to Top ↑</a>
     </footer>
 
+    <!-- BACK TO TOP BUTTON -->
+    <button id="back-to-top" type="button" aria-label="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"></path>
+        </svg>
+    </button>
 
     <script src="script.js"></script>
-<!-- BACK TO TOP BUTTON -->
-<button id="back-to-top" aria-label="Back to top">
-    ↑
-</button>
-
-<script src="script.js"></script>
-</body>
-</html>
 </body>
 </html>

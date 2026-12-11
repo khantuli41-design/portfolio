@@ -1,5 +1,7 @@
-
 document.addEventListener("DOMContentLoaded", function () {
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
     /* =====================================
        1. MOBILE NAVIGATION
@@ -9,112 +11,156 @@ document.addEventListener("DOMContentLoaded", function () {
     const navLinks = document.querySelector(".nav-links");
     const navItems = document.querySelectorAll(".nav-links a");
 
+    function setMenuOpen(isOpen) {
+        if (!menuToggle || !navLinks) return;
+        navLinks.classList.toggle("active", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+    }
+
     if (menuToggle && navLinks) {
-
         menuToggle.addEventListener("click", function () {
-
-            const isOpen = navLinks.classList.toggle("active");
-
-            menuToggle.setAttribute("aria-expanded", String(isOpen));
-            menuToggle.innerHTML = isOpen ? "&times;" : "☰";
-
+            const isOpen = !navLinks.classList.contains("active");
+            setMenuOpen(isOpen);
         });
-
-        // Close menu after selecting a section
 
         navItems.forEach(function (link) {
-
             link.addEventListener("click", function () {
-
-                navLinks.classList.remove("active");
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.innerHTML = "☰";
-
+                setMenuOpen(false);
             });
-
         });
 
-        // Close menu when clicking outside
-
         document.addEventListener("click", function (event) {
-
             if (
+                navLinks.classList.contains("active") &&
                 !menuToggle.contains(event.target) &&
                 !navLinks.contains(event.target)
             ) {
-
-                navLinks.classList.remove("active");
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.innerHTML = "☰";
-
+                setMenuOpen(false);
             }
-
         });
 
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && navLinks.classList.contains("active")) {
+                setMenuOpen(false);
+                menuToggle.focus();
+            }
+        });
     }
 
 
     /* =====================================
-       2. NAVBAR SCROLL EFFECT
+       2. SCROLL PROGRESS, NAVBAR, BACK TO TOP & ACTIVE NAV
     ===================================== */
 
+    const scrollProgress = document.getElementById("scroll-progress");
     const navbar = document.querySelector(".navbar");
+    const backToTop = document.getElementById("back-to-top");
+    const sections = document.querySelectorAll("main section[id]");
+    const navigationLinks = document.querySelectorAll(".nav-links a[href^='#']");
+
+    function updateScrollProgress() {
+        if (!scrollProgress) return;
+        const scrollableHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+        const progress =
+            scrollableHeight > 0
+                ? (window.scrollY / scrollableHeight) * 100
+                : 0;
+        scrollProgress.style.width = Math.min(100, Math.max(0, progress)) + "%";
+    }
 
     function updateNavbar() {
-
         if (!navbar) return;
-
-        if (window.scrollY > 40) {
-            navbar.classList.add("scrolled");
-        } else {
-            navbar.classList.remove("scrolled");
-        }
-
+        navbar.classList.toggle("scrolled", window.scrollY > 40);
     }
 
-    window.addEventListener("scroll", updateNavbar, { passive: true });
+    function updateBackToTop() {
+        if (!backToTop) return;
+        backToTop.classList.toggle("visible", window.scrollY > 400);
+    }
 
-    updateNavbar();
+    function updateActiveNavigation() {
+        if (!sections.length || !navigationLinks.length) return;
+
+        let activeSection = sections[0].id;
+        const scrollPosition = window.scrollY + 160;
+        const atBottom =
+            window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 20;
+
+        if (atBottom) {
+            activeSection = sections[sections.length - 1].id;
+        } else {
+            sections.forEach(function (section) {
+                if (scrollPosition >= section.offsetTop) {
+                    activeSection = section.id;
+                }
+            });
+        }
+
+        navigationLinks.forEach(function (link) {
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + activeSection
+            );
+        });
+    }
+
+    let scrollTicking = false;
+
+    function handleScroll() {
+        if (scrollTicking) return;
+        scrollTicking = true;
+
+        window.requestAnimationFrame(function () {
+            updateScrollProgress();
+            updateNavbar();
+            updateBackToTop();
+            updateActiveNavigation();
+            scrollTicking = false;
+        });
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    if (backToTop) {
+        backToTop.addEventListener("click", function () {
+            window.scrollTo({
+                top: 0,
+                behavior: prefersReducedMotion ? "auto" : "smooth"
+            });
+        });
+    }
 
 
     /* =====================================
-       3. ACTIVE NAVIGATION LINK
+       3. SMOOTH SCROLL & PREFILL TRIGGERS
     ===================================== */
 
-    const sections = document.querySelectorAll("main section[id]");
+    document.querySelectorAll("a[href^='#']").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            const targetId = link.getAttribute("href");
+            if (!targetId || targetId === "#") return;
 
-    function updateActiveNavigation() {
+            const target = document.querySelector(targetId);
+            if (!target) return;
 
-        let currentSection = "home";
+            event.preventDefault();
+            target.scrollIntoView({
+                behavior: prefersReducedMotion ? "auto" : "smooth",
+                block: "start"
+            });
 
-        sections.forEach(function (section) {
-
-            const sectionTop = section.getBoundingClientRect().top;
-
-            if (sectionTop <= 160) {
-                currentSection = section.id;
+            const prefillSubject = link.getAttribute("data-prefill-subject");
+            if (prefillSubject && contactForm) {
+                const subjectInput = contactForm.elements["subject"];
+                const nameInput = contactForm.elements["name"];
+                if (subjectInput) subjectInput.value = prefillSubject;
+                if (nameInput) nameInput.focus({ preventScroll: true });
             }
-
         });
-
-        navItems.forEach(function (link) {
-
-            const isActive =
-                link.getAttribute("href") === "#" + currentSection;
-
-            link.classList.toggle("active", isActive);
-
-        });
-
-    }
-
-    window.addEventListener(
-        "scroll",
-        updateActiveNavigation,
-        { passive: true }
-    );
-
-    updateActiveNavigation();
+    });
 
 
     /* =====================================
@@ -122,322 +168,330 @@ document.addEventListener("DOMContentLoaded", function () {
     ===================================== */
 
     const revealElements = document.querySelectorAll(
-        ".section-heading, .about-container, .about-stats, .project-card, .contact-container"
+        ".section-heading, .about-container, .about-stats, .capability-card, .project-card, .contact-container"
     );
 
-    if ("IntersectionObserver" in window) {
-
-        const observer = new IntersectionObserver(
+    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(
             function (entries, observer) {
-
                 entries.forEach(function (entry) {
-
                     if (entry.isIntersecting) {
-
                         entry.target.classList.add("show");
                         observer.unobserve(entry.target);
-
                     }
-
                 });
-
             },
             {
-                threshold: 0.12
+                threshold: 0.12,
+                rootMargin: "0px 0px -30px 0px"
             }
         );
 
         revealElements.forEach(function (element) {
-
             element.classList.add("reveal");
-            observer.observe(element);
-
+            revealObserver.observe(element);
         });
-
+    } else {
+        revealElements.forEach(function (element) {
+            element.classList.add("show");
+        });
     }
 
 
     /* =====================================
-       5. CONTACT FORM
+       5. CASE STUDY MODAL CONTENT
+       EDIT: Add, edit, or remove case studies here.
+       Each key (e.g. "global-rollout") must match the
+       data-case-study="..." attribute on the card/button in index.html.
     ===================================== */
 
+    const caseStudies = {
+        "global-rollout": {
+            kicker: "01 / GLOBAL ROLLOUT · 38 MARKETS",
+            title: "Multilingual Global Site Rollout",
+            summary:
+                "Managed end-to-end AEM authoring and Multi-Site Manager (MSM) rollouts for 38 regional markets, keeping global brand experiences aligned while supporting local market requirements.",
+            responsibilities: [
+                "Maintained master blueprint pages and executed Live Copy rollouts across 38 locales.",
+                "Managed inheritance breaks, localized overrides, and translation integration workflows.",
+                "Built and updated modular landing pages in AEM 6.4/6.5 using Core Components.",
+                "Coordinated release schedules and publish queues across regional stakeholders."
+            ],
+            outcomes: [
+                "Consistent brand and UX standards maintained across 38 international storefronts.",
+                "Reduced manual page duplication through structured Live Copy & blueprint governance.",
+                "Smooth, on-schedule delivery of regional launches and seasonal updates."
+            ],
+            tags: ["AEM 6.4 / 6.5", "MSM & Live Copies", "Localization", "Global Publishing"]
+        },
+        "dam-governance": {
+            kicker: "02 / ASSET OPERATIONS · AEM DAM",
+            title: "Digital Asset & Component Standardization",
+            summary:
+                "Established structured AEM DAM folder hierarchies, metadata conventions, and reusable Experience Fragments to streamline enterprise content authoring.",
+            responsibilities: [
+                "Audited, tagged, and organized global marketing assets within AEM Assets (DAM).",
+                "Configured reusable Experience Fragments for shared banners, promos, and footers.",
+                "Verified image renditions, alt-text metadata, and responsive media references.",
+                "Partnered with content teams to enforce consistent naming and taxonomy rules."
+            ],
+            outcomes: [
+                "Faster asset discovery and reuse across regional authoring teams.",
+                "Eliminated broken asset references prior to production replication.",
+                "Higher consistency across shared headers, promotional modules, and legal blocks."
+            ],
+            tags: ["AEM DAM", "Experience Fragments", "Metadata Taxonomy", "Governance"]
+        },
+        "launch-qa": {
+            kicker: "03 / CAMPAIGN OPS · QUALITY ASSURANCE",
+            title: "High-Volume Campaign & Release QA",
+            summary:
+                "Executed rapid authoring, pre-flight quality assurance, and release coordination for regional product launches and high-visibility marketing campaigns.",
+            responsibilities: [
+                "Authored campaign pages from design briefs under tight launch timelines.",
+                "Performed cross-device responsive checks, link audits, and SEO/OG metadata verification.",
+                "Tracked and resolved UAT defects directly with developers and regional reviewers.",
+                "Executed pre-publish previews and verified live cache/dispatcher refreshes."
+            ],
+            outcomes: [
+                "Zero-defect production launches across critical product release windows.",
+                "Clean mobile and desktop rendering validated prior to go-live.",
+                "Reliable stakeholder sign-off via structured QA checklists."
+            ],
+            tags: ["AEM Authoring", "UAT & Pre-flight QA", "SEO Metadata", "Release Ops"]
+        }
+    };
+
+    const modalBackdrop = document.getElementById("case-study-modal");
+    const modalClose = document.getElementById("modal-close");
+    const modalKicker = document.getElementById("modal-kicker");
+    const modalTitle = document.getElementById("modal-title");
+    const modalSummary = document.getElementById("modal-summary");
+    const modalResponsibilities = document.getElementById("modal-responsibilities");
+    const modalOutcomes = document.getElementById("modal-outcomes");
+    const modalTags = document.getElementById("modal-tags");
+    const modalContactCta = document.getElementById("modal-contact-cta");
+    let lastFocusedTrigger = null;
+
+    function populateList(listEl, items) {
+        listEl.textContent = "";
+        items.forEach(function (item) {
+            const li = document.createElement("li");
+            li.textContent = item;
+            listEl.appendChild(li);
+        });
+    }
+
+    function openCaseStudy(id, triggerEl) {
+        const data = caseStudies[id];
+        if (!data || !modalBackdrop) return;
+
+        lastFocusedTrigger = triggerEl || document.activeElement;
+        modalKicker.textContent = data.kicker;
+        modalTitle.textContent = data.title;
+        modalSummary.textContent = data.summary;
+        populateList(modalResponsibilities, data.responsibilities);
+        populateList(modalOutcomes, data.outcomes);
+
+        modalTags.textContent = "";
+        data.tags.forEach(function (tag) {
+            const span = document.createElement("span");
+            span.textContent = tag;
+            modalTags.appendChild(span);
+        });
+
+        if (modalContactCta) {
+            modalContactCta.setAttribute(
+                "data-prefill-subject",
+                "Inquiry: " + data.title
+            );
+        }
+
+        modalBackdrop.hidden = false;
+        document.body.style.overflow = "hidden";
+        if (modalClose) modalClose.focus();
+    }
+
+    function closeCaseStudy() {
+        if (!modalBackdrop || modalBackdrop.hidden) return;
+        modalBackdrop.hidden = true;
+        document.body.style.overflow = "";
+        if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
+            lastFocusedTrigger.focus();
+        }
+    }
+
+    document.querySelectorAll(".case-study-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            openCaseStudy(btn.getAttribute("data-case-study"), btn);
+        });
+    });
+
+    if (modalClose) {
+        modalClose.addEventListener("click", closeCaseStudy);
+    }
+
+    if (modalBackdrop) {
+        modalBackdrop.addEventListener("click", function (event) {
+            if (event.target === modalBackdrop) {
+                closeCaseStudy();
+            }
+        });
+    }
+
+    if (modalContactCta) {
+        modalContactCta.addEventListener("click", function () {
+            closeCaseStudy();
+        });
+    }
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && modalBackdrop && !modalBackdrop.hidden) {
+            closeCaseStudy();
+        }
+    });
+
+
+    /* =====================================
+       6. CONTACT FORM
+       EDIT: Set CONTACT_EMAIL to your real email address for the
+       mailto: fallback when data-endpoint="" is empty in index.html.
+    ===================================== */
+
+    const CONTACT_EMAIL = "rukshana.khatun@example.com";
     const contactForm = document.querySelector("#contact-form");
     const formMessage = document.querySelector(".form-message");
+    const submitBtn = document.querySelector("#submit-btn");
+
+    function buildMailtoHref(name, email, subject, message) {
+        return (
+            "mailto:" +
+            CONTACT_EMAIL +
+            "?subject=" +
+            encodeURIComponent(subject) +
+            "&body=" +
+            encodeURIComponent("From: " + name + " (" + email + ")\n\n" + message)
+        );
+    }
+
+    function showFormMessage(text, isError, mailtoHref) {
+        if (!formMessage) return;
+        formMessage.textContent = "";
+        formMessage.classList.toggle("is-error", Boolean(isError));
+        formMessage.classList.toggle("is-success", !isError);
+
+        const p = document.createElement("p");
+        p.textContent = text;
+        formMessage.appendChild(p);
+
+        if (mailtoHref) {
+            const link = document.createElement("a");
+            link.href = mailtoHref;
+            link.className = "mailto-fallback";
+            link.textContent = "Open message in your email app →";
+            formMessage.appendChild(link);
+        }
+    }
 
     if (contactForm) {
+        const fields = ["name", "email", "subject", "message"];
 
-        contactForm.addEventListener("submit", function (event) {
+        fields.forEach(function (fieldName) {
+            const input = contactForm.elements[fieldName];
+            if (input) {
+                input.addEventListener("input", function () {
+                    input.classList.remove("is-invalid");
+                });
+            }
+        });
 
+        contactForm.addEventListener("submit", async function (event) {
             event.preventDefault();
 
-            const name = contactForm.elements["name"].value.trim();
-            const email = contactForm.elements["email"].value.trim();
-            const subject = contactForm.elements["subject"].value.trim();
-            const message = contactForm.elements["message"].value.trim();
+            const nameEl = contactForm.elements["name"];
+            const emailEl = contactForm.elements["email"];
+            const subjectEl = contactForm.elements["subject"];
+            const messageEl = contactForm.elements["message"];
 
+            const name = nameEl.value.trim();
+            const email = emailEl.value.trim();
+            const subject = subjectEl.value.trim();
+            const message = messageEl.value.trim();
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+            [nameEl, emailEl, subjectEl, messageEl].forEach(function (el) {
+                el.classList.toggle("is-invalid", !el.value.trim());
+            });
+
             if (!name || !email || !subject || !message) {
-
-                formMessage.textContent = "Please complete all fields.";
+                showFormMessage("Please complete all required fields.", true);
                 return;
-
             }
 
             if (!emailPattern.test(email)) {
-
-                formMessage.textContent =
-                    "Please enter a valid email address.";
-
+                emailEl.classList.add("is-invalid");
+                showFormMessage("Please enter a valid email address.", true);
+                emailEl.focus();
                 return;
-
             }
 
-            formMessage.textContent =
-                "Thank you, " + name +
-                "! Your form has been validated successfully.";
+            const endpoint = (contactForm.getAttribute("data-endpoint") || "").trim();
 
-            contactForm.reset();
+            if (endpoint) {
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = "Sending...";
+                }
 
+                try {
+                    const response = await fetch(endpoint, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            Accept: "application/json"
+                        },
+                        body: JSON.stringify({ name, email, subject, message })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("Request failed");
+                    }
+
+                    showFormMessage(
+                        "Thank you, " + name + "! Your message has been sent.",
+                        false
+                    );
+                    contactForm.reset();
+                } catch (err) {
+                    showFormMessage(
+                        "Could not send directly right now. You can send it via your email app instead:",
+                        true,
+                        buildMailtoHref(name, email, subject, message)
+                    );
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = "Send Message ↗";
+                    }
+                }
+            } else {
+                showFormMessage(
+                    "Thanks, " + name + "! Your message is ready to send:",
+                    false,
+                    buildMailtoHref(name, email, subject, message)
+                );
+                contactForm.reset();
+            }
         });
-
     }
 
 
     /* =====================================
-       6. AUTOMATIC FOOTER YEAR
+       7. AUTOMATIC FOOTER YEAR
     ===================================== */
 
     const currentYear = document.querySelector("#current-year");
-
     if (currentYear) {
-
-        currentYear.textContent = new Date().getFullYear();
-
+        currentYear.textContent = String(new Date().getFullYear());
     }
-
-
-    /* =====================================
-       7. CONSOLE MESSAGE
-    ===================================== */
-
-    console.log("Alex Morgan portfolio loaded successfully.");
-
-/* =====================================
-   ADVANCED SCROLL FUNCTIONALITY
-===================================== */
-
-// 1. SCROLL PROGRESS BAR
-
-const scrollProgress = document.getElementById("scroll-progress");
-
-function updateScrollProgress() {
-
-    if (!scrollProgress) return;
-
-    const scrollableHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-
-    const progress =
-        scrollableHeight > 0
-            ? (window.scrollY / scrollableHeight) * 100
-            : 0;
-
-    scrollProgress.style.width = progress + "%";
-}
-
-
-// 2. NAVBAR SCROLL EFFECT
-
-const navbar = document.querySelector(".navbar");
-
-function updateNavbar() {
-
-    if (!navbar) return;
-
-    navbar.classList.toggle("scrolled", window.scrollY > 50);
-
-}
-
-
-// 3. BACK TO TOP BUTTON
-
-const backToTop = document.getElementById("back-to-top");
-
-function updateBackToTop() {
-
-    if (!backToTop) return;
-
-    backToTop.classList.toggle("visible", window.scrollY > 400);
-
-}
-
-if (backToTop) {
-
-    backToTop.addEventListener("click", function () {
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-    });
-
-}
-
-
-// 4. ACTIVE NAVIGATION BASED ON SECTION
-
-const pageSections = document.querySelectorAll(
-    "section[id]"
-);
-
-const navigationLinks = document.querySelectorAll(
-    ".nav-links a[href^='#']"
-);
-
-function updateActiveNavigation() {
-
-    let activeSection = "";
-
-    const scrollPosition = window.scrollY + 160;
-
-    pageSections.forEach(function (section) {
-
-        const sectionTop = section.offsetTop;
-        const sectionBottom = sectionTop + section.offsetHeight;
-
-        if (
-            scrollPosition >= sectionTop &&
-            scrollPosition < sectionBottom
-        ) {
-            activeSection = section.id;
-        }
-
-    });
-
-    navigationLinks.forEach(function (link) {
-
-        link.classList.toggle(
-            "active",
-            link.getAttribute("href") === "#" + activeSection
-        );
-
-    });
-
-}
-
-
-// 5. SCROLL REVEAL ANIMATIONS
-
-const revealTargets = document.querySelectorAll(
-    ".section-heading, .about-content, .about-stats, .project-card, .contact-content"
-);
-
-const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-).matches;
-
-if (!prefersReducedMotion && "IntersectionObserver" in window) {
-
-    const revealObserver = new IntersectionObserver(
-        function (entries, observer) {
-
-            entries.forEach(function (entry) {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add("show");
-
-                    observer.unobserve(entry.target);
-
-                }
-
-            });
-
-        },
-        {
-            threshold: 0.12,
-            rootMargin: "0px 0px -40px 0px"
-        }
-    );
-
-    revealTargets.forEach(function (element) {
-
-        element.classList.add("reveal");
-
-        revealObserver.observe(element);
-
-    });
-
-} else {
-
-    revealTargets.forEach(function (element) {
-
-        element.classList.add("show");
-
-    });
-
-}
-
-
-// 6. COMBINED SCROLL EVENT
-
-let scrollTicking = false;
-
-function handleAdvancedScroll() {
-
-    if (scrollTicking) return;
-
-    scrollTicking = true;
-
-    window.requestAnimationFrame(function () {
-
-        updateScrollProgress();
-        updateNavbar();
-        updateBackToTop();
-        updateActiveNavigation();
-
-        scrollTicking = false;
-
-    });
-
-}
-
-window.addEventListener(
-    "scroll",
-    handleAdvancedScroll,
-    { passive: true }
-);
-
-
-// INITIAL UPDATE
-
-handleAdvancedScroll();
-
-
-// 7. SMOOTH SCROLL FOR NAVIGATION LINKS
-
-navigationLinks.forEach(function (link) {
-
-    link.addEventListener("click", function (event) {
-
-        const targetId = link.getAttribute("href");
-
-        const target = document.querySelector(targetId);
-
-        if (!target) return;
-
-        event.preventDefault();
-
-        target.scrollIntoView({
-            behavior: prefersReducedMotion ? "auto" : "smooth",
-            block: "start"
-        });
-
-    });
-
-});
-
-
 });
