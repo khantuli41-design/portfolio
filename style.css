@@ -501,19 +501,11 @@ main {
     margin-bottom: 16px;
 }
 
-.about-quote {
-    margin-bottom: 24px !important;
-}
-
-.about-quote strong {
-    color: var(--purple);
-}
-
 .about-info {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 14px 20px;
-    margin-bottom: 24px;
+    margin: 22px 0 26px;
     padding: 18px 20px;
     background: var(--light-bg);
     border-radius: 10px;
@@ -530,17 +522,54 @@ main {
     color: var(--purple);
 }
 
-.skills-title {
-    font-size: 17px;
+.about-full {
+    max-width: 1200px;
+    margin: 52px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.about-philosophy {
+    width: 100%;
+    padding: 24px 28px;
+    background: var(--light-bg);
+    border-left: 4px solid var(--orange);
+    border-radius: 0 12px 12px 0;
+}
+
+.philosophy-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--orange-text);
+    margin-bottom: 6px;
+}
+
+.about-philosophy p {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(17px, 1.8vw, 21px);
+    font-weight: 600;
+    line-height: 1.5;
     color: var(--purple);
-    margin-bottom: 14px;
+}
+
+.about-skills-block {
+    width: 100%;
+}
+
+.skills-title {
+    font-size: 18px;
+    color: var(--purple);
+    margin-bottom: 16px;
 }
 
 .skills {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 28px;
+    gap: 12px;
 }
 
 .skills span {
@@ -596,7 +625,7 @@ main {
 
 .about-stats {
     max-width: 1200px;
-    margin: 65px auto 0;
+    margin: 48px auto 0;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
@@ -1306,6 +1335,15 @@ main {
 
     .about-info {
         grid-template-columns: 1fr;
+    }
+
+    .about-full {
+        margin-top: 36px;
+        gap: 24px;
+    }
+
+    .about-philosophy {
+        padding: 20px;
     }
 
     .about-stats,

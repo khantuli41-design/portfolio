@@ -168,7 +168,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ===================================== */
 
     const revealElements = document.querySelectorAll(
-        ".section-heading, .about-container, .about-stats, .capability-card, .project-card, .contact-container"
+        ".section-heading, .about-container, .about-full, .about-stats, .capability-card, .project-card, .contact-container"
     );
 
     if (!prefersReducedMotion && "IntersectionObserver" in window) {
