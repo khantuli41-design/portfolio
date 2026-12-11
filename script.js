@@ -358,7 +358,7 @@ document.addEventListener("DOMContentLoaded", function () {
        mailto: fallback when data-endpoint="" is empty in index.html.
     ===================================== */
 
-    const CONTACT_EMAIL = "rukshana.khatun@example.com";
+    const CONTACT_EMAIL = "khantuli41@gmail.com";
     const contactForm = document.querySelector("#contact-form");
     const formMessage = document.querySelector(".form-message");
     const submitBtn = document.querySelector("#submit-btn");
