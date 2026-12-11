@@ -374,7 +374,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
-    function showFormMessage(text, isError, mailtoHref) {
+    function showFormMessage(text, isError, mailtoHref, copyText) {
         if (!formMessage) return;
         formMessage.textContent = "";
         formMessage.classList.toggle("is-error", Boolean(isError));
@@ -384,12 +384,38 @@ document.addEventListener("DOMContentLoaded", function () {
         p.textContent = text;
         formMessage.appendChild(p);
 
-        if (mailtoHref) {
-            const link = document.createElement("a");
-            link.href = mailtoHref;
-            link.className = "mailto-fallback";
-            link.textContent = "Open message in your email app →";
-            formMessage.appendChild(link);
+        if (mailtoHref || copyText) {
+            const actions = document.createElement("div");
+            actions.className = "form-fallback-actions";
+
+            if (mailtoHref) {
+                const link = document.createElement("a");
+                link.href = mailtoHref;
+                link.className = "mailto-fallback";
+                link.textContent = "Open email app again →";
+                actions.appendChild(link);
+            }
+
+            if (copyText && navigator.clipboard && navigator.clipboard.writeText) {
+                const copyBtn = document.createElement("button");
+                copyBtn.type = "button";
+                copyBtn.className = "copy-message-btn";
+                copyBtn.textContent = "Copy email & message";
+                copyBtn.addEventListener("click", async function () {
+                    try {
+                        await navigator.clipboard.writeText(copyText);
+                        copyBtn.textContent = "Copied!";
+                        setTimeout(function () {
+                            copyBtn.textContent = "Copy email & message";
+                        }, 2500);
+                    } catch (err) {
+                        copyBtn.textContent = "Copy failed — select manually";
+                    }
+                });
+                actions.appendChild(copyBtn);
+            }
+
+            formMessage.appendChild(actions);
         }
     }
 
@@ -475,12 +501,29 @@ document.addEventListener("DOMContentLoaded", function () {
                     }
                 }
             } else {
+                const mailtoHref = buildMailtoHref(name, email, subject, message);
+                const copyText =
+                    "To: " +
+                    CONTACT_EMAIL +
+                    "\nSubject: " +
+                    subject +
+                    "\n\nFrom: " +
+                    name +
+                    " (" +
+                    email +
+                    ")\n\n" +
+                    message;
+
+                window.location.href = mailtoHref;
+
                 showFormMessage(
-                    "Thanks, " + name + "! Your message is ready to send:",
+                    "Opening your email app with your pre-filled message to " +
+                        CONTACT_EMAIL +
+                        ".",
                     false,
-                    buildMailtoHref(name, email, subject, message)
+                    mailtoHref,
+                    copyText
                 );
-                contactForm.reset();
             }
         });
     }
